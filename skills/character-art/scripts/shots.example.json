@@ -1,0 +1,21 @@
+{
+  "model": "gemini-nano-banana-3",
+  "size": "2K",
+  "aspect": "1:1",
+  "pricePerImage": 0.05,
+  "references": [
+    { "label": "Approved character. Identity and drawing style. This outranks everything else:", "file": "master.png" },
+    { "label": "Line weight and how few lines to use:", "file": "style.png" }
+  ],
+  "rules": [
+    "LINE: confident black brush-pen line with tapered ends, very sparse. Flat color only, no shading.",
+    "IDENTITY: copy the hair, glasses and jaw from the approved character exactly. The earring is in THEIR LEFT ear, which is on the RIGHT side of the image.",
+    "FRAMING, the same in every drawing: chest-up, straight front view. Head is 42% of the image height. Eyes sit 44% down from the top edge.",
+    "BACKGROUND: fully transparent. Skin and white things are filled solid white. No shadow, border, signature, logo or readable text."
+  ],
+  "shots": {
+    "thinking": "EXPRESSION: thinking it over, eyes up and to one side, lips closed, both eyebrows level.",
+    "laughing": "EXPRESSION: open-mouth laugh, eyes closed in happy curves, head tilted back a little.",
+    "coffee": "ACTION: holds a plain mug at chest height. The mug is one third of the head height. EXPRESSION: calm, small closed smile."
+  }
+}
