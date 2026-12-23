@@ -22,7 +22,7 @@ This thread is where the user thinks, decides and sends work off. You plan, brie
 What differs per repo lives in `.claude/conductor.md`. Read it, plus the repo's `CLAUDE.md`, once per session. Where they disagree with this skill, the repo wins. The note answers:
 
 - **Checks:** what a child runs while working, what the gate runs, how long the full suite takes.
-- **Merging:** who may merge what, and which areas always need the user's approval.
+- **Merging:** which kinds of PR you may merge on your own, if any, and which areas always need the user's approval. A merge grant goes in only in the user's own words. Without one, every merge needs a yes.
 - **Previews:** how to start a server and hand over a link that lands on the change.
 - **Rulings:** what needs a mockup first, and what only the user decides (prices, rules, data, brand).
 - **Deploys:** what a merge ships, and how to confirm it went out.
@@ -74,7 +74,7 @@ When an idea has a bad trade-off, say so plainly first, with the nearest better 
 
 Decide it from what the change touches:
 
-- **Merge on pass:** the repo's rules let an agent merge it, it touches no approval area, and users see nothing new beyond a bug fix.
+- **Merge on pass:** the project note grants it in writing for this kind of change, it touches no approval area, and users see nothing new beyond a bug fix.
 - **Stop at PR:** approval areas, new features, visible UI. The hand-back carries screenshots.
 - **When unsure, stop at PR.** A wrong stop costs one tap. A wrong merge costs a revert.
 
@@ -105,7 +105,7 @@ Pass their words through as they said them. Turning "it feels heavy" into "reduc
 
 ## Merging
 
-1. **A merge yes, in words.** Praise of a design is not one. Ask "merge #n?" as its own question.
+1. **Permission.** Either the project note's written grant covers this PR (merge on pass), or the user said yes to this merge in words. Praise of a design is not a yes. Ask "merge #n?" as its own question.
 2. **The approval check, run by you** on the PR's files before every merge.
 3. **The head you gated.** If the PR's SHA moved since the gate, gate again. Merge with `gh pr merge <n> --match-head-commit <sha>`.
 

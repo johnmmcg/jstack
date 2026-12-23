@@ -39,13 +39,15 @@ Make the fixes, run the related tests and linters, and commit with explicit path
 
 ## 4. Reply
 
+Asking for this skill is the user's yes to push these fixes and post these replies, on the PRs you collected in step 1. It covers nothing else: no new comments outside the review threads, no chat messages, no review requests, no merge.
+
 Reply in each thread once its fix is pushed. Say what changed and give the commit SHA, or give the reason for a skip or follow-up. Say that an agent helped write it if the team expects that.
 
 - Bot threads: reply, then resolve.
 - People's threads: reply, and leave the thread open for the reviewer to resolve.
 - Call items: no reply yet.
 
-If the user asked for drafts only, show the replies in chat instead of posting them.
+If the user said "drafts only", show the replies in chat instead of posting them.
 
 ## 5. Report
 
