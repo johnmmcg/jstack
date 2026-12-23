@@ -75,3 +75,7 @@ Append each ruling to `ledger.md`, one line: `date | accepted, rejected or check
 Undo a note: `scripts/history.sh git log --oneline -- <path>`, then `scripts/history.sh git checkout <commit> -- <path>`.
 
 In a scheduled run, stop after step 5 and wait for their reply.
+
+## Credit
+
+The idea came from Lamis Mukta's talk [Learning while you sleep: Beyond memory to dreaming](https://www.youtube.com/watch?v=tTcxVv8HHNw) (AI Native DevCon, June 2026). For the lessons of a single chat, Lauren Tan's pstack has [reflect](https://github.com/cursor/plugins/tree/main/pstack/skills/reflect).

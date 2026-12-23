@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{SHORT_DATE}} Checklist</title>
+<meta name="claude:search" content="A checklist for one day: the schedule on one side, open items grouped by section on the other, with a progress bar. A person sets each item to todo, in progress or done, and adds items that come up. Also called a day plan, to-do list or daily planner.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --bg: #f5f7f4;
+    --surface: #ffffff;
+    --ink: #1c2320;
+    --muted: #66706b;
+    --line: #dfe4df;
+    --accent: #0e6a5b;
+    --accent-soft: #e2f0ec;
+    --done: #6b746f;
+    --warn: #9a5b00;
+    --warn-soft: #fbf0dc;
+    --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #121614;
+      --surface: #1a201d;
+      --ink: #e6ebe8;
+      --muted: #9aa59f;
+      --line: #2b332f;
+      --accent: #5cc2ab;
+      --accent-soft: #1d3530;
+      --done: #87918c;
+      --warn: #e8b35c;
+      --warn-soft: #33291a;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #121614;
+    --surface: #1a201d;
+    --ink: #e6ebe8;
+    --muted: #9aa59f;
+    --line: #2b332f;
+    --accent: #5cc2ab;
+    --accent-soft: #1d3530;
+    --done: #87918c;
+    --warn: #e8b35c;
+    --warn-soft: #33291a;
+  }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 15px/1.5 var(--sans);
+    padding-inline: 16px;
+    padding-block: 28px 48px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; display: grid; gap: 28px; }
+  header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; }
+  h1 { font-size: 26px; font-weight: 600; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); margin: 4px 0 0; }
+  .meter { min-width: 220px; flex: 0 1 300px; display: grid; gap: 6px; }
+  .meter-label { display: flex; justify-content: space-between; font: 500 13px/1 var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+  .bar { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+  .bar > span { display: block; height: 100%; width: 0; background: var(--accent); transition: width .25s ease; }
+  .cols { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 28px; align-items: start; }
+  @media (max-width: 820px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+  h2 {
+    font: 600 12px/1 var(--sans); text-transform: uppercase; letter-spacing: .08em;
+    color: var(--muted); margin: 0 0 10px;
+  }
+  .sched { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .sched ol { list-style: none; margin: 0; padding: 0; display: grid; }
+  .sched li { display: grid; grid-template-columns: 58px 1fr; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); }
+  .sched li:first-child { border-top: 0; }
+  .t { font: 500 13px/1.5 var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+  .ev { font-weight: 500; }
+  .ev small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; }
+  .sched li.focus .ev { color: var(--accent); }
+  .sched li.free .ev { color: var(--muted); font-weight: 400; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .lists { display: grid; gap: 24px; }
+  .group ul { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+  .item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 12px 14px; border-top: 1px solid var(--line); border-left: 3px solid transparent; }
+  .item.is-progress { border-left-color: var(--accent); }
+  .item:first-child { border-top: 0; }
+  .item .title { font-weight: 500; overflow-wrap: anywhere; }
+  .state {
+    font: 500 12px/1 var(--sans); color: var(--muted); background: var(--surface);
+    border: 1px solid var(--line); border-radius: 999px; padding: 5px 8px; cursor: pointer; align-self: start;
+  }
+  .state:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .state:disabled { cursor: default; }
+  .is-progress .state { color: var(--accent); background: var(--accent-soft); border-color: transparent; }
+  .is-done .state { color: var(--done); }
+  .item .detail { color: var(--muted); font-size: 13.5px; margin-top: 2px; }
+  .item .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; }
+  .chip {
+    font: 500 12px/1.3 var(--mono); padding: 3px 7px; border-radius: 5px;
+    background: var(--accent-soft); color: var(--accent); text-decoration: none;
+  }
+  a.chip:hover, a.chip:focus-visible { text-decoration: underline; outline: none; }
+  .chip.when { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+  .chip.urgent { background: var(--warn-soft); color: var(--warn); }
+  .thread {
+    font: 500 12px/1 var(--sans); color: var(--muted); background: transparent; text-decoration: none;
+    border: 1px solid var(--line); border-radius: 5px; padding: 3px 7px; cursor: pointer;
+  }
+  .thread:hover, .thread:focus-visible { color: var(--accent); border-color: var(--accent); outline: none; }
+  .thread.copied { color: var(--accent); }
+  .item.is-done .title, .item.is-done .detail { color: var(--done); text-decoration: line-through; }
+  .item.is-done .meta { opacity: .55; }
+  .toolbar { display: flex; justify-content: flex-end; margin: -14px 0 10px; }
+  .toggle-done {
+    font: 500 13px var(--sans); color: var(--muted); background: transparent;
+    border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; cursor: pointer;
+  }
+  .toggle-done:hover { color: var(--ink); }
+  .toggle-done:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .add { display: flex; gap: 8px; margin-top: 10px; }
+  .add input {
+    flex: 1; min-width: 0; font: 14px var(--sans); color: var(--ink); background: var(--surface);
+    border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px;
+  }
+  .add input:focus-visible, .add button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .add button {
+    font: 500 14px var(--sans); color: var(--bg); background: var(--accent);
+    border: 0; border-radius: 8px; padding: 9px 14px; cursor: pointer;
+  }
+  .status { color: var(--muted); font-size: 13.5px; padding: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+  /* Fingers need 44px, and iOS zooms the page into any field under 16px. */
+  @media (pointer: coarse), (max-width: 820px) {
+    .state, .thread, a.chip, .toggle-done, .add input, .add button { min-height: 44px; box-sizing: border-box; }
+    .thread, a.chip { display: inline-flex; align-items: center; padding-inline: 10px; }
+    .state, .add input { font-size: 16px; }
+    .toolbar { margin-top: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .bar > span { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>{{LONG_DATE}}</h1>
+      <p class="sub">Everything open today. Changes save as you go.</p>
+    </div>
+    <div class="meter" aria-live="polite">
+      <div class="meter-label"><span>Progress</span><span id="count">0 / 0</span></div>
+      <div class="bar"><span id="fill"></span></div>
+    </div>
+  </header>
+
+  <div class="cols">
+    <section aria-labelledby="sched-h">
+      <h2 id="sched-h">Schedule</h2>
+      <div class="sched">
+        <ol id="sched"><li class="free"><span class="t">…</span><span class="ev">Loading schedule…</span></li></ol>
+      </div>
+    </section>
+
+    <section aria-labelledby="todo-h">
+      <h2 id="todo-h" class="sr">Checklist</h2>
+      <div class="toolbar"><button type="button" class="toggle-done" id="toggle-done" aria-pressed="false" hidden>Hide done</button></div>
+      <div class="lists" id="lists">
+        <p class="status" id="status">Loading your checklist…</p>
+      </div>
+      <form class="add" id="add-form" hidden>
+        <input id="add-input" aria-label="New item" type="text" placeholder="Add something that came up today" autocomplete="off" maxlength="200">
+        <button type="submit">Add</button>
+      </form>
+    </section>
+  </div>
+</div>
+
+<!-- The todo skill fills this in. Its shape is in the skill, under "Publish". -->
+<script type="application/json" id="config">{{CONFIG}}</script>
+<script>
+  const config = JSON.parse(document.getElementById("config").textContent);
+  const SECTIONS = config.sections || [];
+  const HIDE_DONE_KEY = "checklist.hideDone";
+  const PAGE_TITLE = document.title;
+  if (config.timezone) document.getElementById("sched-h").textContent = "Schedule, " + config.timezone;
+
+  function threadPrompt(it) {
+    const lines = [];
+    if (it.prompt) {
+      lines.push(it.prompt);
+    } else {
+      lines.push(it.title);
+      if (it.detail) lines.push("", it.detail);
+      const links = (it.links || []).map(l => "- " + l.label + ": " + l.href);
+      if (links.length) lines.push("", "Links:", ...links);
+    }
+    const guidance = SECTIONS.find(s => s.name === it.section)?.guidance;
+    if (guidance) lines.push("", guidance);
+    if (config.rules?.length) lines.push("", "Rules:", ...config.rules.map(r => "- " + r));
+    lines.push("", "From my " + PAGE_TITLE + ".");
+    return lines.join("\n");
+  }
+
+  function threadLink(it) {
+    const q = new URLSearchParams({ q: threadPrompt(it) });
+    if (config.folder) q.set("folder", config.folder);
+    const a = document.createElement("a");
+    a.className = "thread";
+    a.href = "claude://code/new?" + q.toString().replace(/\+/g, "%20");
+    a.target = "_top";
+    a.textContent = "Start thread";
+    a.title = "Open a new Claude Code session with this item as the prompt (also copies the prompt)";
+    a.addEventListener("click", () => {
+      if (stateOf(it) === "todo") setState(it.id, "in_progress");
+      navigator.clipboard?.writeText(threadPrompt(it)).then(() => {
+        a.textContent = "Prompt copied";
+        a.classList.add("copied");
+        setTimeout(() => { a.textContent = "Start thread"; a.classList.remove("copied"); }, 2000);
+      }, () => {});
+    });
+    return a;
+  }
+  const toggleBtn = document.getElementById("toggle-done");
+  let hideDone = false;
+  try { hideDone = localStorage.getItem(HIDE_DONE_KEY) === "1"; } catch (e) {}
+
+  toggleBtn.addEventListener("click", () => {
+    hideDone = !hideDone;
+    try { localStorage.setItem(HIDE_DONE_KEY, hideDone ? "1" : "0"); } catch (e) {}
+    render();
+  });
+  const STATES = [["todo", "Todo"], ["in_progress", "In progress"], ["done", "Done"]];
+  const stateOf = it => it.status || (it.done ? "done" : "todo");
+  const listsEl = document.getElementById("lists");
+  const form = document.getElementById("add-form");
+  const input = document.getElementById("add-input");
+  let items = [];
+  let readOnly = false;
+  let col = null;
+
+  function setStatus(text) {
+    listsEl.replaceChildren();
+    const p = document.createElement("p");
+    p.className = "status";
+    p.textContent = text;
+    listsEl.append(p);
+  }
+
+  function chip(text, cls, href) {
+    if (href && !/^https:\/\//.test(href)) href = "";
+    const el = document.createElement(href ? "a" : "span");
+    el.className = "chip" + (cls ? " " + cls : "");
+    el.textContent = text;
+    if (href) { el.href = href; el.target = "_blank"; el.rel = "noopener"; }
+    return el;
+  }
+
+  function render() {
+    const done = items.filter(i => stateOf(i) === "done").length;
+    const active = items.filter(i => stateOf(i) === "in_progress").length;
+    document.getElementById("count").textContent = (active ? active + " in progress · " : "") + done + " / " + items.length + " done";
+    document.getElementById("fill").style.width = items.length ? (done / items.length * 100) + "%" : "0";
+    toggleBtn.hidden = done === 0;
+    toggleBtn.textContent = hideDone ? "Show done (" + done + ")" : "Hide done";
+    toggleBtn.setAttribute("aria-pressed", String(hideDone));
+    // The list is rebuilt below, so put the keyboard back on the control it was on.
+    const focused = document.activeElement?.dataset?.item;
+    listsEl.replaceChildren();
+    if (!items.length) { setStatus("No items yet."); return; }
+    const visible = hideDone ? items.filter(i => stateOf(i) !== "done") : items;
+    if (!visible.length) { setStatus("Everything's done."); return; }
+    // Items arrive sorted by order, so sections come out in order too. "Added today" uses the clock and lands last.
+    const sections = [...new Set(visible.map(i => i.section))];
+    for (const name of sections) {
+      const group = document.createElement("div");
+      group.className = "group";
+      const h = document.createElement("h2");
+      h.textContent = name;
+      const ul = document.createElement("ul");
+      for (const it of visible.filter(i => i.section === name)) {
+        const state = stateOf(it);
+        const li = document.createElement("li");
+        li.className = "item" + (state === "done" ? " is-done" : state === "in_progress" ? " is-progress" : "");
+        const sel = document.createElement("select");
+        sel.className = "state";
+        sel.dataset.item = it.id;
+        sel.setAttribute("aria-label", "Status: " + it.title);
+        for (const [value, text] of STATES) sel.append(new Option(text, value, false, value === state));
+        sel.disabled = readOnly;
+        sel.addEventListener("change", () => setState(it.id, sel.value));
+        const body = document.createElement("div");
+        const title = document.createElement("div");
+        title.className = "title";
+        title.textContent = it.title;
+        body.append(title);
+        if (it.detail) {
+          const d = document.createElement("div");
+          d.className = "detail";
+          d.textContent = it.detail;
+          body.append(d);
+        }
+        const meta = document.createElement("div");
+        meta.className = "meta";
+        if (it.urgent) meta.append(chip("urgent", "urgent"));
+        if (it.when) meta.append(chip(it.when, "when"));
+        for (const l of it.links || []) meta.append(chip(l.label, "", l.href));
+        if (state !== "done") meta.append(threadLink(it));
+        body.append(meta);
+        li.append(body, sel);
+        ul.append(li);
+      }
+      group.append(h, ul);
+      listsEl.append(group);
+    }
+    if (focused) listsEl.querySelector('[data-item="' + CSS.escape(focused) + '"]')?.focus();
+  }
+
+  function renderSchedule(rows) {
+    const ol = document.getElementById("sched");
+    ol.replaceChildren();
+    for (const r of rows) {
+      const li = document.createElement("li");
+      if (r.kind === "focus" || r.kind === "free") li.className = r.kind;
+      const t = document.createElement("span");
+      t.className = "t";
+      t.textContent = r.time || "";
+      const ev = document.createElement("span");
+      ev.className = "ev";
+      ev.textContent = r.title || "";
+      if (r.note) {
+        const small = document.createElement("small");
+        small.textContent = r.note;
+        ev.append(small);
+      }
+      li.append(t, ev);
+      ol.append(li);
+    }
+  }
+
+  async function setState(id, status) {
+    const it = items.find(i => i.id === id);
+    if (!it || !col) return;
+    const prev = { status: it.status, done: it.done };
+    it.status = status;
+    it.done = status === "done";
+    render();
+    try {
+      await col.doc(id).update({ status, done: it.done });
+    } catch (e) {
+      Object.assign(it, prev);
+      if (e && e.code === "invalid_argument") { readOnly = true; form.hidden = true; }
+      render();
+    }
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const title = input.value.trim();
+    if (!title || !col) return;
+    input.value = "";
+    try {
+      await col.add({ section: "Added today", title, order: Date.now(), status: "todo", done: false });
+    } catch (err) {
+      input.value = title;
+    }
+  });
+
+  (async () => {
+    const slow = setTimeout(() => setStatus("Still loading. Reload the page if this doesn't change."), 10000);
+    const db = await window.claude?.use?.("db");
+    if (!db) {
+      clearTimeout(slow);
+      setStatus("This view can't load the saved checklist.");
+      renderSchedule([{ time: "", title: "Schedule unavailable in this view" }]);
+      return;
+    }
+    const user = await window.claude.use("user");
+    const canWrite = user ? await user.can("data.write") : null;
+    readOnly = canWrite === false;
+    form.hidden = readOnly;
+    db.collection("schedule").orderBy("order").onSnapshot(snap => renderSchedule(snap.docs.map(d => d.data())), () => {});
+    col = db.collection("items");
+    col.orderBy("order").onSnapshot(
+      snap => {
+        clearTimeout(slow);
+        items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        render();
+      },
+      () => { clearTimeout(slow); setStatus("The checklist stopped syncing. Reload the page to reconnect."); }
+    );
+  })();
+</script>
+</body>
+</html>
