@@ -33,6 +33,8 @@ First, list the tools this session can actually reach (connected MCP servers, CL
 - **Scope limits**: which chat messages are in bounds [their own messages, including DMs they were in], anything off limits.
 - **Output**: [local markdown file], optionally a private doc (Google Doc, Notion, Confluence).
 
+In a scheduled run, send this message with your defaults filled in, then stop and wait. Everything after it depends on their answers.
+
 Done when every item has an answer or an accepted default, and each chosen dimension has at least one reachable tool (or the user accepts the gap).
 
 ## 2. Fan out

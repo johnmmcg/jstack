@@ -3,7 +3,7 @@ name: prs
 description: >-
   Quick sweep of the user's open PRs and the PRs waiting on their review, one line each with what
   may need their call. Use for "any PRs ready to merge", "check up on my open PRs", "any PRs need
-  my review", or "how are the open PRs looking".
+  my review", or "how are the open PRs looking". Also a good scheduled run each workday.
 ---
 
 # 🔀 PRs
@@ -37,3 +37,5 @@ Reviews for you
 ```
 
 Order each section oldest first. Stacked PRs sit together in merge order. Leave out an empty section. If any line holds a real decision, close with a `gavel` docket for those items.
+
+In a scheduled run, open with "🔀 PRs · <how often>". When nothing needs them, that is the whole report: "nothing needs you today", plus the count.
