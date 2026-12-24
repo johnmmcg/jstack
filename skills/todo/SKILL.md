@@ -3,7 +3,8 @@ name: todo
 description: >-
   Build the user's checklist for a day from their calendar, PRs, tickets and messages, as a page
   they tick off, then keep it current. Use for "todo", "todo list", "day checklist" or "plan my
-  day", and for "update my todo" or "refresh the checklist" once one exists.
+  day", and for "update my todo" or "refresh the checklist" once one exists. Also a good scheduled
+  run each morning.
 ---
 
 # 📝 Todo
@@ -13,6 +14,8 @@ Turn one day (today unless the user names another) into a checklist: the schedul
 **Drafts only.** This skill never sends a message, comments on a PR or changes a ticket. It writes the checklist and nothing else.
 
 If today's checklist already exists, go to [Refresh](#refresh).
+
+**In a scheduled run** nobody is there to answer. Don't ask anything: use the last place a checklist was saved, or `~/todo-<yyyy-mm-dd>.md`, and name what you couldn't reach.
 
 ## 1. Gather
 
