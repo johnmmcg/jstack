@@ -104,7 +104,7 @@ Not installed for you.
 - **They ask first.** Nothing here sends a message, merges or closes a PR, or changes your notes without your yes. A few skills count something you did earlier as that yes, and each one says so:
   - Asking for `address-review` lets it push fixes and post replies in that PR's review threads. Say "drafts only" to see the replies first.
   - Asking `catch-up` about old work lets it rebase that work's own branch and push it.
-  - Asking `figjam-review` to use a board lets it add screenshots and labels there. It asks before it replies to or resolves a comment.
+  - Asking `figjam-review` to use a board lets it add screenshots and labels there. It drafts replies for you to post, and asks before it resolves a comment.
   - `conductor` merges a PR only when you say so in words, or when its project note already has your written OK for that kind of merge.
 - **dream reads your transcripts.** It stays on your machine apart from the model reading them, the same as any Claude Code session. It redacts common key formats, but that is a safety net, not a guarantee.
 - **Nothing turns itself on.** Installing john-mode only makes it available. It runs in every chat only if you add it to your `CLAUDE.md`, which the setup offers to do.
