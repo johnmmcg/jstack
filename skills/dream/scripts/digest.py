@@ -20,12 +20,12 @@ from concurrent.futures import ProcessPoolExecutor
 
 ROOT = os.path.expanduser("~/.claude/projects")
 MAX_MSG = 1500  # a longer message is usually a paste; the head carries the ask
-MAX_REPLY = 350  # the end of the reply the user was answering
+MAX_REPLY = 1000  # the end of the reply the user was answering
 MIN_TRANSCRIPTS = 3
 
 # Text the app adds around, or sends instead of, what the user typed.
-WRAPPED = re.compile(r"<(system-reminder|task-notification|local-command-\w+|command-args|pasted_content|bash-\w+)\b[^>]*>.*?</\1[^>]*>", re.S)
-NOT_TYPED = re.compile(r"^\s*(This session is being continued|<artifact-|<command-|\[Request interrupted|Base directory for this skill)")
+WRAPPED = re.compile(r"<(system-reminder|task-notification|local-command-\w+|command-args|pasted_content|t3_context|bash-\w+)\b[^>]*>.*?</\1[^>]*>", re.S)
+NOT_TYPED = re.compile(r"^\s*(\[T3 Code: |Delegated task (node:|\")|This session is being continued|<artifact-|<command-|\[Request interrupted|Base directory for this skill)")
 SECRET = re.compile(
     r"(sk|pk|rk|whsec|re|ghp|gho|github_pat|xox[abprs]|AKIA|eyJ)[-_A-Za-z0-9]{16,}[-_.A-Za-z0-9]*"
     r"|(?i:(password|passwd|secret|token|api[_ -]?key)\s*[:=]\s*)\S{6,}"

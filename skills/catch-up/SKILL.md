@@ -66,7 +66,7 @@ Leave the thread open.
 Read-only: change nothing while catching the user up. Cover what happened since their last message before this one, including subagents, other sessions, PRs and CI. Check the live state of anything still moving.
 
 1. One opening sentence: what waits on them, or that nothing does.
-2. Screenshots of visible changes, inline, when the work produced them.
+2. Screenshots, demo videos and phone links for visible changes, inline, when the work produced them.
 3. One bullet per thing they asked for, in plain words: what came of it, and whether it's done, running, failed or not checked.
 4. What you can still do yourself, in one line.
 
