@@ -3,16 +3,24 @@
 #   ./install.sh                 every skill
 #   ./install.sh gavel prs       only these
 #   ./install.sh --remove        take the links out again
-# A skill you already have under the same name is left alone.
+#   SKILLS_DIR=~/.agents/skills ./install.sh   for Codex and other agents that read that folder
+# It only makes links. A skill you already have under the same name is left alone.
 set -euo pipefail
 
 repo="$(cd "$(dirname "$0")" && pwd -P)"
-target="${CLAUDE_SKILLS_DIR:-$HOME/.claude/skills}"
+target="${SKILLS_DIR:-${CLAUDE_SKILLS_DIR:-$HOME/.claude/skills}}"
 
 remove=0
-if [ "${1:-}" = "--remove" ]; then remove=1; shift; fi
-
-names=("$@")
+names=()
+for arg in "$@"; do
+  case "$arg" in
+    --remove) remove=1 ;;
+    -*) echo "unknown option $arg, try --remove" >&2; exit 1 ;;
+    *)
+      if [ ! -f "$repo/skills/$arg/SKILL.md" ]; then echo "no skill called $arg, nothing changed" >&2; exit 1; fi
+      names+=("$arg") ;;
+  esac
+done
 if [ "${#names[@]}" -eq 0 ]; then
   for dir in "$repo"/skills/*/; do names+=("$(basename "$dir")"); done
 fi
@@ -21,7 +29,6 @@ mkdir -p "$target"
 for name in "${names[@]}"; do
   src="$repo/skills/$name"
   dest="$target/$name"
-  if [ ! -f "$src/SKILL.md" ]; then echo "no skill called $name" >&2; exit 1; fi
   ours=0
   if [ -L "$dest" ] && [ "$(readlink "$dest")" = "$src" ]; then ours=1; fi
   if [ "$remove" -eq 1 ]; then
