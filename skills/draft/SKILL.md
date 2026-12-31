@@ -16,14 +16,14 @@ Read `voice.md` next to this file if it exists. If it doesn't, ask once for 5 to
 
 ## 2. Know the thread
 
-Read the whole thread, PR or email being answered, not only the last message. Look up any fact the draft leans on. When the code, data or docs can settle a question, settle it and state the answer.
+Read the whole thread, PR or email being answered, not only the last message. Look up any fact the draft leans on. When the code, data or docs can settle a question, settle it and state the answer. Leave out any question the user already answered, in this chat, on a call or in the thread.
 
 Done when every claim has a source, and you know who reads it and what the user wants from them.
 
 ## 3. Write
 
 - Open with the point: the answer, the news, or the ask.
-- Write less than feels natural, then cut again. A chat message is 6 lines at most. Agreeing with someone is one line.
+- Match the thread. Count the words in the user's last message there, or in the one being answered if they haven't written yet, and stay under one and a half times that, even when they ask for "everything" or "the exact details". Say each topic in a sentence and leave the specifics for a call. Below the draft, name in one line what you left out. Keep the thread's greeting and warmth, and use emojis only where it already has them. A chat message is 6 lines at most. Agreeing with someone is one line.
 - Ask people as a request: "@Sam could you help design this?".
 - A review comment states the issue in one sentence, then asks for the change.
 - Match the user's voice, not a polished version of it.
