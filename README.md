@@ -84,6 +84,7 @@ Give one something to work from and it hands back something to look at.
 - 👁️ **[johns-eye](skills/johns-eye/SKILL.md).** What's off about a screen, a mockup, or some copy, checked against my design taste. Say "run a critic pass".
 - ✏️ **[character-art](skills/character-art/SKILL.md).** One hand-drawn character from a few photos of you, then a whole matching set. Say "make a character of me".
 - 📄 **[doc-pages](skills/doc-pages/SKILL.md).** A page that explains a plan or a system to people who weren't in the room. Say "make this a doc page".
+- 📌 **[figjam-review](skills/figjam-review/SKILL.md).** Screenshots of a UI change on a FigJam board for a designer. It reads their pinned comments and makes the changes. Say "put it on the board".
 - 🎬 **[demo](skills/demo/SKILL.md).** A short captioned video of a finished flow. Say "record a demo of this".
 
 ## Good to know
@@ -91,6 +92,7 @@ Give one something to work from and it hands back something to look at.
 - **They ask first.** Nothing here sends a message, merges or closes a PR, or changes your notes or your skills without your yes. A few skills count something you did earlier as that yes, and each one says so:
   - Asking for `address-review` lets it push fixes and post replies in that PR's review threads. Say "drafts only" to see the replies first.
   - Asking `catch-up` about old work lets it rebase that work's own branch and force-push it, never your main branch.
+  - Asking `figjam-review` to use a board lets it add screenshots and labels there. It drafts replies for you to post, and asks before it resolves a comment.
   - `conductor` merges a PR only when you say so in words, or when its project note already has your written OK for that kind of merge.
 - **dream and tune-up read your transcripts.** They stay on your machine apart from the model reading them, the same as any Claude Code session. Both redact common key formats, but that is a safety net, not a guarantee.
 - **john-mode stays off until you ask.** To have it on in every chat, add it to your `CLAUDE.md`. "make it mine" offers to do that for your own version.

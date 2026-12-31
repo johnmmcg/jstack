@@ -24,6 +24,7 @@ A scheduled run has nobody to answer it, so each routine does what it can withou
 
 - `prs`, `address-review`, `catch-up`, and `conductor`: the [GitHub CLI](https://cli.github.com).
 - `dream` and `tune-up`: Python 3 and git.
+- `figjam-review`: a scriptable browser like Playwright, and [Figma's remote MCP server](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/). Adding to a shared board takes a Full Figma seat. Without one, you drag the pictures in yourself.
 - `demo`: [Playwright](https://playwright.dev), ffmpeg, and Python 3.
 - `character-art`: nothing to start. Its two optional scripts need Node and Python packages, and drawing with them needs a Gemini API key, usually a paid one.
 - `todo`, `agenda`, and `self-evaluation`: whatever you have connected, like a calendar, a tracker, or chat. `todo` makes a live page if your Claude can publish artifacts with a database, and a Markdown checklist if it can't.
